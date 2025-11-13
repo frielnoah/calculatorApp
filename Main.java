@@ -33,13 +33,10 @@ public class Main {
 
         // Add Buttons to the panel
         for (String text : buttons) {
-            JButton button = new JButton(text);
+            CircularButton button = new CircularButton(text);
             button.setFont(new Font("Arial", Font.BOLD, 20));
-            button.setOpaque(true);
-            button.setBorderPainted(false);
-            button.setFocusPainted(false);
-            button.setBackground(Color.gray);
-            button.setForeground(Color.white);
+            button.setBackground(Color.DARK_GRAY);
+            button.setForeground(Color.WHITE);
 
             button.addActionListener(e -> {
                 String cmd = e.getActionCommand(); // Text of the button pressed
