@@ -33,62 +33,66 @@ public class Main {
 
         // Add Buttons to the panel
         for (String text : buttons) {
-            CircularButton button = new CircularButton(text);
-            button.setFont(new Font("Arial", Font.BOLD, 20));
-            button.setBackground(Color.DARK_GRAY);
-            button.setForeground(Color.WHITE);
+            if (text == "/" || text == "*" || text == "-" || text == "+") {
+                CircularButton button = new CircularButton(text);
+                button.setFont(new Font("Arial", Font.BOLD, 20));
+                button.setBackground(Color.ORANGE);
+                button.setForeground(Color.BLACK);
+                panel.add(button);
+            } else {
+                CircularButton button = new CircularButton(text);
+                button.setFont(new Font("Arial", Font.BOLD, 20));
+                button.setBackground(Color.DARK_GRAY);
+                button.setForeground(Color.WHITE);
 
-            button.addActionListener(e -> {
-                String cmd = e.getActionCommand(); // Text of the button pressed
+                button.addActionListener(e -> {
+                    String cmd = e.getActionCommand(); // Text of the button pressed
 
-                if ("0123456789.".contains(cmd)) {
-                    // If it's a number or decimal point
-                    if (startNew[0]) {
-                        display.setText(cmd);
-                        startNew[0] = false;
-                    } else {
-                        display.setText(display.getText() + cmd);
+                    if ("0123456789.".contains(cmd)) {
+                        // If it's a number or decimal point
+                        if (startNew[0]) {
+                            display.setText(cmd);
+                            startNew[0] = false;
+                        } else {
+                            display.setText(display.getText() + cmd);
+                        }
+                    } else if ("/-*+".contains(cmd)) {
+                        // If an operator is pressed
+                        operator[0] = cmd;
+                        num1[0] = Double.parseDouble(display.getText());
+                        startNew[0] = true;
+                    } else if ("=".equals(cmd)) {
+                        // If equals is pressed
+                        double num2 = Double.parseDouble(display.getText());
+                        double result = 0;
+
+                        switch (operator[0]) {
+                            case "+":
+                                result = num1[0] + num2;
+                                break;
+                            case "-":
+                                result = num1[0] - num2;
+                                break;
+                            case "*":
+                                result = num1[0] * num2;
+                                break;
+                            case "/":
+                                result = num1[0] / num2;
+                                break;
+                        }
+
+                        display.setText("" + result);
+                        startNew[0] = true;
                     }
-                } else if ("/-*+".contains(cmd)) {
-                    // If an operator is pressed
-                    operator[0] = cmd;
-                    num1[0] = Double.parseDouble(display.getText());
-                    startNew[0] = true;
-                } else if ("=".equals(cmd)) {
-                    // If equals is pressed
-                    double num2 = Double.parseDouble(display.getText());
-                    double result = 0;
+                });
+                panel.add(button);
+            }
 
-                    switch (operator[0]) {
-                        case "+":
-                            result = num1[0] + num2;
-                            break;
-                        case "-":
-                            result = num1[0] - num2;
-                            break;
-                        case "*":
-                            result = num1[0] * num2;
-                            break;
-                        case "/":
-                            result = num1[0] / num2;
-                            break;
-                    }
-
-                    display.setText("" + result);
-                    startNew[0] = true;
-                }
-            });
-
-            panel.add(button);
         }
 
         // Add a clear button at the bottom
-        JButton clearButton = new JButton("Clear");
+        RoundedButton clearButton = new RoundedButton("Clear", 20);
         clearButton.setFont(new Font("Arial", Font.BOLD, 20));
-        clearButton.setPreferredSize(new Dimension(100, 60));
-        clearButton.setOpaque(true);
-        clearButton.setBorderPainted(false);
-        clearButton.setFocusPainted(false);
         clearButton.setBackground(Color.gray);
         clearButton.setForeground(Color.white);
         clearButton.addActionListener(e -> {
@@ -99,12 +103,8 @@ public class Main {
         });
 
         // Create a backspace button at the bottom
-        JButton backspaceButton = new JButton("<-");
+        RoundedButton backspaceButton = new RoundedButton("<-", 20);
         backspaceButton.setFont(new Font("Arial", Font.BOLD, 20));
-        backspaceButton.setPreferredSize(new Dimension(100, 60));
-        backspaceButton.setOpaque(true);
-        backspaceButton.setBorderPainted(false);
-        backspaceButton.setFocusPainted(false);
         backspaceButton.setBackground(Color.gray);
         backspaceButton.setForeground(Color.white);
         backspaceButton.addActionListener(e -> {
